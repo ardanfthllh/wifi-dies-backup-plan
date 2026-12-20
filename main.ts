@@ -36,8 +36,8 @@ function resolveOutputDir(): string {
 }
 
 function validateEntry(text: string): void {
-  if (text.trim() === "") {
-    fail("entry text is empty");
+  if (text.trim() === "" || text !== text.trim()) {
+    fail("entry text is empty or padded");
   }
   if (text.includes("\n") || text.includes("\r")) {
     fail("entry text must be a single line");
