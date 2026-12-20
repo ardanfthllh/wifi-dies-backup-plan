@@ -42,6 +42,17 @@ function validateEntry(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     fail("entry text must be a single line");
   }
+  // Tabs and other control characters would survive the trim check
+  // above yet still corrupt the one-line entry, so reject them too.
+  if (/[\u0000-\u001f\u007f]/.test(text)) {
+    fail("entry text contains a tab or control character");
+  }
+  // The bounty asks for exactly one sentence: a single terminal
+  // punctuation mark, sitting at the very end of the line.
+  const terminals = [...text].filter((ch) => ".!?".includes(ch)).length;
+  if (terminals !== 1 || !".!?".includes(text[text.length - 1])) {
+    fail("entry text must be exactly one sentence");
+  }
   const length = [...text].length;
   if (length < MIN_CHARS || length > MAX_CHARS) {
     fail(`entry text is ${length} characters, outside ${MIN_CHARS}-${MAX_CHARS}`);
